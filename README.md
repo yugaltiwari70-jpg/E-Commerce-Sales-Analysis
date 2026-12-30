@@ -55,6 +55,21 @@ The goal is to transform raw business data into meaningful insights that can hel
 - Order Status Analysis
 - Sales Performance Analysis
 
+## Dashboard Screenshots
+
+### 1. Executive Sales Dashboard
+![Executive Sales Dashboard](05_Dashboard_Screenshots/DASHBOARD_screenshot1.png)
+
+### 2. Product Analysis Dashboard
+![Product Analysis Dashboard](05_Dashboard_Screenshots/DASHBOARD_screenshot2.png)
+
+### 3. Customer Analysis Dashboard
+![Customer Analysis Dashboard](05_Dashboard_Screenshots/DASHBOARD_screenshot3.png)
+
+### 4. Sales & Payment Dashboard
+![Sales & Payment Dashboard](05_Dashboard_Screenshots/DASHBOARD_screenshot4.png)
+
+
 ## 💡 Key Business Insights
 
 ### 1. Product Performance
