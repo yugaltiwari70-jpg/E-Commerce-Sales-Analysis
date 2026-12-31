@@ -1,4 +1,10 @@
-SELECT COUNT(*) FROM ORDERS;
+
+-- E-Commerce Sales Analysis (Oracle SQL)
+-- Tables: CUSTOMERS, ORDERS, ORDER_ITEMS, PRODUCTS, RETURNS
+-- ORDER_DATE is stored as text in DD-MM-YYYY format.
+-- Revenue = quantity * unit_price * (1 - discount_pct)
+-- Revenue is GROSS (all order statuses) unless a query says "delivered".
+
 SELECT COUNT(*) AS TOTAL_ORDERS
 FROM ORDERS;
 
@@ -24,7 +30,7 @@ SELECT COUNT(DISTINCT CUSTOMER_ID) AS TOTAL_CUSTOMERS
 FROM CUSTOMERS;
 
 select * from ORDERS
-order by  order_date desc;
+order by to_date(order_date, 'DD-MM-YYYY') desc;
 
 select order_id,order_date,order_status from orders;
 
@@ -40,8 +46,8 @@ SELECT COLUMN_NAME,DATA_TYPE
 FROM USER_TAB_COLUMNS
 WHERE TABLE_NAME = 'ORDERS';
 
-ALTER TABLE ORDERS
-DROP COLUMN COLUMN_8;
+-- One-time cleanup only; uncomment and run separately if COLUMN_8 exists.
+-- ALTER TABLE ORDERS DROP COLUMN COLUMN_8;
 select * from ORDERS
 order by to_date(order_date,'DD-MM-YYYY') DESC;
 
@@ -158,13 +164,14 @@ LEFT JOIN ORDERS O
     ON C.CUSTOMER_ID = O.CUSTOMER_ID
 WHERE O.ORDER_ID IS NULL;
 
-select O.SALES_CHANNEL,sum(quantity*unit_price)
-from ORDERS o
-inner join ORDER_ITEMS oi
-on o.order_id = oi.ORDER_ID
-
-group by o.sales_channel
-having sum(quantity*unit_price)>100000;
+SELECT
+    O.SALES_CHANNEL,
+    SUM(OI.QUANTITY * OI.UNIT_PRICE * (1 - OI.DISCOUNT_PCT)) AS CHANNEL_REVENUE
+FROM ORDERS O
+INNER JOIN ORDER_ITEMS OI
+    ON O.ORDER_ID = OI.ORDER_ID
+GROUP BY O.SALES_CHANNEL
+HAVING SUM(OI.QUANTITY * OI.UNIT_PRICE * (1 - OI.DISCOUNT_PCT)) > 100000;
 
 select c.customer_id ,c.customer_name,sum(oi.quantity) as total_units
 from customers c
@@ -175,9 +182,6 @@ on o.ORDER_ID = oi.ORDER_ID
 group by c.CUSTOMER_ID,c.customer_name
 having sum(quantity)>5
 order by total_units desc;
-
-
-
 
 
 
@@ -239,7 +243,8 @@ from orders o
 Right join CUSTOMERS c 
 on o.customer_id = c.customer_id;
 
-select avg(unit_price) as from order_items;
+SELECT AVG(UNIT_PRICE) AS AVG_UNIT_PRICE
+FROM ORDER_ITEMS;
 select avg(quantity) from order_items;
 
 select  count(*) from orders;
@@ -268,7 +273,7 @@ group by PAYMENT_METHOD
 having count(order_id)>200;
 
 SELECT
-    SUM(QUANTITY * UNIT_PRICE) AS TOTAL_REVENUE
+    SUM(QUANTITY * UNIT_PRICE * (1 - DISCOUNT_PCT)) AS TOTAL_REVENUE
 FROM ORDER_ITEMs;
 
 SELECT
@@ -324,14 +329,14 @@ GROUP BY
 ORDER BY TOTAL_REVENUE DESC;
 
 SELECT
-    TO_CHAR(o.ORDER_DATE, 'YYYY-MM') AS SALES_MONTH,
+    TO_CHAR(TO_DATE(o.ORDER_DATE, 'DD-MM-YYYY'), 'YYYY-MM') AS SALES_MONTH,
     SUM(
         oi.QUANTITY * oi.UNIT_PRICE * (1 - oi.DISCOUNT_PCT)
     ) AS TOTAL_REVENUE
 FROM ORDERS o
 JOIN ORDER_ITEMS oi
     ON o.ORDER_ID = oi.ORDER_ID
-GROUP BY TO_CHAR(o.ORDER_DATE, 'YYYY-MM')
+GROUP BY TO_CHAR(TO_DATE(o.ORDER_DATE, 'DD-MM-YYYY'), 'YYYY-MM')
 ORDER BY SALES_MONTH;
 
 
@@ -372,7 +377,7 @@ group by
 
 SELECT
     P.PRODUCT_NAME,
-    SUM(OI.QUANTITY * OI.UNIT_PRICE) AS TOTAL_REVENUE
+    SUM(OI.QUANTITY * OI.UNIT_PRICE * (1 - OI.DISCOUNT_PCT)) AS TOTAL_REVENUE
 FROM PRODUCTS P
 INNER JOIN ORDER_ITEMS OI
     ON P.PRODUCT_ID = OI.PRODUCT_ID
@@ -386,7 +391,7 @@ select to_char(
     to_date(o.order_date,'DD-MM-YYYY'),
     'YYYY-MM'
 ) AS ORDER_MONTH,
-sum(oi.quantity*oi.unit_price) as TOTAL_REVENUE
+sum(oi.quantity * oi.unit_price * (1 - oi.discount_pct)) as TOTAL_REVENUE
 from orders o
 inner join order_items oi
 on o.order_id = oi.order_id
@@ -407,7 +412,7 @@ ORDER BY TOTAL_ORDERS DESC;
 SELECT
     C.CUSTOMER_ID,
     C.CUSTOMER_NAME,
-    SUM(OI.QUANTITY * OI.UNIT_PRICE) AS TOTAL_SPENDING
+    SUM(OI.QUANTITY * OI.UNIT_PRICE * (1 - OI.DISCOUNT_PCT)) AS TOTAL_SPENDING
 FROM CUSTOMERS C
 INNER JOIN ORDERS O
     ON C.CUSTOMER_ID = O.CUSTOMER_ID
@@ -429,7 +434,7 @@ GROUP BY C.CUSTOMER_ID,C.CUSTOMER_NAME
 HAVING COUNT(DISTINCT O.ORDER_ID)>1
 ORDER BY TOTAL_ORDERS DESC;
 
-SELECT P.CATEGORY ,SUM(oi.QUANTITy*oi.unit_price) as total_revenue FROM PRoDUCTS P
+SELECT P.CATEGORY ,SUM(oi.QUANTITY * oi.UNIT_PRICE * (1 - oi.DISCOUNT_PCT)) AS total_revenue FROM PRoDUCTS P
 inner join order_items oi
 on p.product_id = oi.product_id
 group by p.category
@@ -441,7 +446,7 @@ SELECT
         TO_DATE(O.ORDER_DATE, 'DD-MM-YYYY'),
         'DD-MM-YYYY'
     ) AS ORDER_DAY,
-    SUM(OI.QUANTITY * OI.UNIT_PRICE) AS DAILY_REVENUE
+    SUM(OI.QUANTITY * OI.UNIT_PRICE * (1 - OI.DISCOUNT_PCT)) AS DAILY_REVENUE
 FROM ORDERS O
 INNER JOIN ORDER_ITEMS OI
     ON O.ORDER_ID = OI.ORDER_ID
@@ -450,9 +455,9 @@ GROUP BY
 ORDER BY
     TO_DATE(O.ORDER_DATE, 'DD-MM-YYYY');
 
-select o.sales_channel, sum(oi.quantity*oi.unit_price) as channel_revenue,
+select o.sales_channel, sum(oi.quantity * oi.unit_price * (1 - oi.discount_pct)) as channel_revenue,
 round(
-    sum(oi.quantity*oi.unit_price)*100/sum(sum(oi.quantity*oi.unit_price)) over(),2
+    sum(oi.quantity * oi.unit_price * (1 - oi.discount_pct))*100/sum(sum(oi.quantity * oi.unit_price * (1 - oi.discount_pct))) over(),2
 ) as revenue_percentage
 FROM ORDERS O
 INNER JOIN ORDER_ITEMS OI
@@ -462,7 +467,7 @@ ORDER BY REVENUE_PERCENTAGE DESC;
 
 SELECT
     O.ORDER_STATUS,
-    SUM(OI.QUANTITY * OI.UNIT_PRICE) AS TOTAL_REVENUE
+    SUM(OI.QUANTITY * OI.UNIT_PRICE * (1 - OI.DISCOUNT_PCT)) AS TOTAL_REVENUE
 FROM ORDERS O
 INNER JOIN ORDER_ITEMS OI
     ON O.ORDER_ID = OI.ORDER_ID
@@ -487,12 +492,12 @@ ORDER BY ORDER_MONTH;
 SELECT
     ORDER_ID,
     ORDER_STATUS,
-    CASE
-        WHEN ORDER_STATUS = 'Delivered' THEN 'Successful'
-        WHEN ORDER_STATUS = 'Returned' THEN 'Returned Order'
-        WHEN ORDER_STATUS = 'Canceled' THEN 'Failed'
-        ELSE 'Other'
-    END AS ORDER_CATEGORY
+CASE
+    WHEN ORDER_STATUS = 'Delivered' THEN 'Successful'
+    WHEN ORDER_STATUS = 'Returned' THEN 'Returned Order'
+    WHEN ORDER_STATUS = 'Cancelled' THEN 'Failed'
+    ELSE 'Other'
+END AS ORDER_CATEGORY
 FROM ORDERS;
 
 select order_item_id,
@@ -584,12 +589,12 @@ select * from order_items;
 
 
 SELECT
-    SUM(QUANTITY * UNIT_PRICE) AS TOTAL_REVENUE
+    SUM(QUANTITY * UNIT_PRICE * (1 - DISCOUNT_PCT)) AS TOTAL_REVENUE
 FROM ORDER_ITEMS;
 
 SELECT
     O.ORDER_STATUS,
-    SUM(OI.QUANTITY * OI.UNIT_PRICE) AS TOTAL_REVENUE
+    SUM(OI.QUANTITY * OI.UNIT_PRICE * (1 - OI.DISCOUNT_PCT)) AS TOTAL_REVENUE
 FROM ORDERS O
 JOIN ORDER_ITEMS OI
     ON O.ORDER_ID = OI.ORDER_ID
@@ -603,9 +608,13 @@ FROM ORDER_ITEMS
 GROUP BY ORDER_ITEM_ID
 HAVING COUNT(*) > 1;
 
-SELECT P.PRODUCT_ID,SUM(OI.PRODUCT*OI.QUANTITY)
+SELECT
+    P.PRODUCT_ID,
+    SUM(OI.QUANTITY) AS TOTAL_QUANTITY
 FROM PRODUCTS P
-INNER JOIN ORDER_ITEMS oi
-ON P.PRODUCT_ID = oi.PRODUCT_ID
-
+INNER JOIN ORDER_ITEMS OI
+    ON P.PRODUCT_ID = OI.PRODUCT_ID
+GROUP BY P.PRODUCT_ID
+ORDER BY TOTAL_QUANTITY DESC
 FETCH FIRST 5 ROWS ONLY;
+

@@ -1,264 +1,290 @@
 # 🛒 E-Commerce Sales Analysis | End-to-End Data Analytics Project
 
+**Author:** Yugal Tiwari · [LinkedIn](https://www.linkedin.com/in/yugal-tiwari-499b38379) · [GitHub Repository](https://github.com/yugaltiwari70-jpg/E-Commerce-Sales-Analysis)
+
 ## 📌 Project Overview
 
-This project focuses on analyzing e-commerce business performance using data analytics tools to uncover meaningful business insights.
+This project analyzes e-commerce business performance using Excel, Python, SQL, and Power BI. It covers sales trends, products, customers, cities, sales channels, payment methods, and order status.
 
-The analysis covers sales performance, product revenue, customer behavior, geographical sales distribution, payment methods, and order management.
-
-The goal is to transform raw business data into meaningful insights that can help businesses understand their performance and make better data-driven decisions.
+The goal is to turn transaction data into clear insights that support business decisions.
 
 ## 🎯 Business Objectives
 
-- Analyze overall revenue and sales performance.
-- Identify top-performing products and product categories.
-- Understand customer purchasing behavior and segmentation.
-- Evaluate city-wise sales performance.
-- Analyze monthly revenue trends.
-- Identify the most effective sales channel.
-- Understand payment method preferences.
-- Evaluate delivered, cancelled, and returned orders.
+- Analyze revenue and monthly and yearly sales trends.
+- Identify top-performing products and categories.
+- Understand customer segments and city-wise sales.
+- Compare sales channels and payment methods.
+- Track delivered, cancelled, and returned orders.
+
+## 🗃️ Dataset at a Glance
+
+| Item | Value |
+|---|---|
+| Period | January 2024 to 15 December 2026 |
+| Orders | 2,500 |
+| Customers | 800 registered, 769 with at least one order |
+| Order Line Items | 4,476 |
+| Products | 25 |
+| Units Ordered | 6,727 |
+| Data Source | Synthetic data generated using ChatGPT |
+
+> **Note:** This is not real business data. It was created for learning and portfolio purposes, so the insights and recommendations show the analysis approach rather than real market behavior.
+
+> **Revenue definition:** Unless stated otherwise, revenue in this README is **gross revenue after discounts**. It includes cancelled and returned orders.
 
 ## 🛠️ Tools & Technologies
 
 | Tool | Purpose |
 |---|---|
-| Microsoft Excel | Data Cleaning and Preparation |
-| Python | Data Analysis and Processing |
-| SQL | Data Querying and Analysis |
-| Power BI | Interactive Dashboards and Visualization |
-| DAX | Measures and Calculated Columns |
-| GitHub | Project Hosting and Version Control |
+| Microsoft Excel | Data cleaning and preparation |
+| Python (pandas, NumPy) | Data quality checks, revenue, profit, and discount analysis |
+| SQL (Oracle) | Data querying and business analysis |
+| Power BI | Interactive dashboards and visualization |
+| DAX | Measures and calculated columns |
+| GitHub | Project hosting and version control |
 
 ## 🔄 Data Analysis Workflow
 
-The project follows an end-to-end data analytics workflow:
-
-1. **Data Preparation:** Organized and prepared the e-commerce data using Microsoft Excel.
-2. **Data Processing:** Used Python for data processing and analysis.
-3. **SQL Analysis:** Used SQL queries to retrieve, filter, and analyze business data.
-4. **Data Visualization:** Created interactive dashboards and visual reports using Power BI.
-5. **Business Insights:** Interpreted the results to identify sales trends, customer behavior, and business opportunities.
+1. **Data Preparation:** Organized and prepared the e-commerce data in Microsoft Excel.
+2. **Data Quality Checks (Python):** Checked data types, missing values, duplicate rows, and invalid quantity, price, and discount values.
+3. **Exploratory Analysis (Python):** Analyzed revenue and profit by product, category, discount level, and month.
+4. **SQL Analysis:** Used joins, aggregations, `HAVING`, subqueries, CTEs, `CASE`, and window functions.
+5. **Visualization:** Built a four-page Power BI dashboard.
+6. **Business Insights:** Interpreted the results and prepared recommendations.
 
 ## 🗂️ Power BI Data Model
 
-The Power BI data model consists of six tables connected through five one-to-many (1:*) relationships.
+The model has six main tables connected through five relationships: four one-to-many (1:*) and one one-to-one (1:1).
 
 ### Tables Used
 
 | Table Name | Description |
 |---|---|
-| Customers | Contains customer-related information |
-| Orders | Contains order dates, status, sales channel, payment method, and shipping details |
-| Order_Items | Contains product quantity, unit price, and discount information |
-| Products | Contains product names and category information |
-| DateTable | Contains date-related information for time-based analysis |
-| Returns | Contains order item return information |
+| Customers | Customer details, city, state, signup date, and segment |
+| Orders | Order date, status, sales channel, payment method, and shipping type |
+| Order_Items | Quantity, unit price, and discount |
+| Products | Product name, category, unit price, and unit cost |
+| DateTable | Calendar fields for time-based analysis |
+| Returns | Returned order items, return date, and reason |
 
 ### Table Relationships
 
-| No. | One Side (1) | Many Side (*) | Relationship Column | Cardinality |
+| No. | From | To | Relationship Column | Cardinality |
 |---|---|---|---|---|
-| 1 | Products | Order_Items | product_id | One-to-Many (1:*) |
-| 2 | Orders | Order_Items | order_id | One-to-Many (1:*) |
-| 3 | Customers | Orders | customer_id | One-to-Many (1:*) |
-| 4 | DateTable | Orders | Date → order_date | One-to-Many (1:*) |
-| 5 | Order_Items | Returns | order_item_id | One-to-Many (1:*) |
-
-These relationships connect customers, orders, products, and returns data. They allow Power BI to analyze sales performance, customer behavior, product trends, and order returns through a connected data model.
-
+| 1 | Products | Order_Items | product_id | 1:* |
+| 2 | Orders | Order_Items | order_id | 1:* |
+| 3 | Customers | Orders | customer_id | 1:* |
+| 4 | DateTable | Orders | Date → order_date | 1:* |
+| 5 | Order_Items | Returns | order_item_id | 1:1 |
 
 ## 📊 Dashboard Overview
 
-### 1. Executive Sales Dashboard
-
-- Total Revenue
-- Total Orders
-- Total Customers
-- Total Quantity Sold
-- Monthly Revenue Trend
-- Sales Channel Performance
-
-### 2. Product Analysis Dashboard
-
-- Top 10 Products by Revenue
-- Product Category Performance
-- Best-Selling Products by Quantity
-- Product Quantity Analysis
-- Product Details
-
-### 3. Customer Analysis Dashboard
-
-- Customer Segmentation
-- City-wise Revenue Analysis
-- Customer Purchase Analysis
-- Customer Performance
-
-### 4. Sales & Payment Dashboard
-
-- Monthly Sales Trend
-- Payment Method Analysis
-- Order Status Analysis
-- Sales Performance Analysis
+| Page | Contents |
+|---|---|
+| Executive Sales | Revenue, delivered revenue, orders, customers, quantity, average order value, order status, orders by channel, monthly revenue trend |
+| Product Analysis | Top products by revenue, category revenue share, product quantity, product details |
+| Customer Analysis | Customer segments, top 10 customers, customer details, revenue by city, revenue by customer segment |
+| Sales & Payment | Revenue by channel, payment methods, shipping type, monthly sales trend, order status, return rate, cancellation rate |
 
 ## 🖼️ Dashboard Screenshots
 
 ### 1. Executive Sales Dashboard
 
-![Executive Sales Dashboard](05_Dashboard_Screenshots/DASHBOARD_screenshot1.png)
+![Executive Sales Dashboard](05_Dashboard_Screenshots/DASHBOARD_Screenshot%201.png)
 
 ### 2. Product Analysis Dashboard
 
-![Product Analysis Dashboard](05_Dashboard_Screenshots/DASHBOARD_screenshot2.png)
+![Product Analysis Dashboard](05_Dashboard_Screenshots/DASHBOARD_Screenshot%202.png)
 
 ### 3. Customer Analysis Dashboard
 
-![Customer Analysis Dashboard](05_Dashboard_Screenshots/DASHBOARD_screenshot3.png)
+![Customer Analysis Dashboard](05_Dashboard_Screenshots/DASHBOARD_Screenshot%203.png)
 
 ### 4. Sales & Payment Dashboard
 
-![Sales & Payment Dashboard](05_Dashboard_Screenshots/DASHBOARD_screenshot4.png)
+![Sales & Payment Dashboard](05_Dashboard_Screenshots/DASHBOARD_Screenshot%204.png)
 
 ## 💡 Key Business Insights
 
 ### 1. Product Performance
 
-- Smart Watch generated the highest revenue ₹7,62,240 among individual products.
-- Facewash was the best-selling product by quantity, with **308 units sold**.
-- Fashion was the highest revenue-generating product category.
+- **Smart Watch** generated the highest product revenue: **₹7,62,240**.
+- **Face Wash** had the highest quantity: **308 units**.
+- **Fashion** was the top category, contributing **28.5%** of revenue, followed by Electronics at **26.42%**.
 
-### 2. Sales Channel Performance
+### 2. Year-wise Revenue Trend
 
-- Mobile App was the highest-performing sales channel in terms of revenue.
+| Year | Revenue | Note |
+|---|---:|---|
+| 2024 | ₹25,07,840.05 | Full year |
+| 2025 | ₹24,48,026.80 | 2.39% lower than 2024 |
+| 2026 | ₹21,59,162.60 | Data up to 15 December |
 
-### 3. Monthly Sales Performance
+- 2026 is a partial year, so its total should not be compared directly with earlier years.
+- For January to November, 2026 revenue was still **9.15% lower** than the same months of 2025 (₹20,85,632.25 compared with ₹22,95,701.20).
 
-- October recorded the highest monthly revenue of **₹255,442.85**.
+### 3. Monthly Performance
 
-### 4. Geographical Sales Performance
+- **October 2026** had the highest single-month revenue: **₹2,55,442.85**.
+- The low December 2026 figure reflects incomplete data for that month.
 
-- Ahmedabad was the highest revenue-generating city, contributing **₹715,915.55**.
+### 4. Sales Channel Performance
 
-### 5. Customer Segmentation
+- **Mobile App** led with about **₹3.2 million** in revenue and **45.4%** of orders.
 
-- New Customer Segment generated revenue of **₹3,205,930.75**.
+### 5. Geographical Performance
 
-### 6. Payment Method Analysis
+- **Ahmedabad** was the top city with **₹7,15,915.55**, only slightly ahead of Kolkata.
 
-- UPI accounted for approximately **₹1.55 million** in payment value.
+### 6. Customer Segmentation
 
-### 7. Order Status Analysis
+| Segment | Customers | Gross Revenue |
+|---|---:|---:|
+| New | 373 | ₹32,05,930.75 |
+| Regular | 326 | ₹30,50,366.90 |
+| Premium | 101 | ₹8,58,731.80 |
 
-| Order Status | Number of Orders |
-|---|---:|
-| Delivered | 2.18K |
-| Cancelled | 0.12K |
-| Returned | 0.20K |
+The **New** segment generated the most revenue, closely followed by **Regular**.
+
+A clustered bar chart (axis: customer segment, value: Total Revenue) compares the three segments.
+
+### 7. Payment Methods
+
+- **UPI** had the largest share: about **₹1.55 million (21.73%)** of order value.
+
+### 8. Order Status
+
+| Order Status | Orders | Share |
+|---|---:|---:|
+| Delivered | 2,183 | 87.32% |
+| Returned | 195 | 7.80% |
+| Cancelled | 122 | 4.88% |
+
+### 9. Shipping Type Analysis
+
+| Shipping Type | Orders | Share |
+|---|---:|---:|
+| Standard | 1,875 | 75% |
+| Express | 625 | 25% |
+| **Total** | **2,500** | **100%** |
+
+Customers chose Standard shipping three times as often as Express.
 
 ## 📈 Overall Business Performance
 
 | Metric | Value |
 |---|---:|
-| Total Revenue | ₹7.12 Million |
-| Total Orders | 2.5K |
+| Gross Revenue | ₹7.12 million |
+| Delivered Revenue | ₹6.20 million |
+| Total Orders | 2,500 |
 | Total Customers | 800 |
-| Total Quantity Sold | 7K |
-| Highest Revenue Generating Product | Smart Watch ₹7,62,240 |
-| Best-Selling Product by Quantity | Facewash (308 units) |
+| Total Quantity Ordered | 6,727 |
+| Average Order Value | About ₹2,846 |
+| Return Rate | 7.80% |
+| Cancellation Rate | 4.88% |
 
 ## 💼 Business Recommendations
 
-Based on the analysis, the following actions can help improve business performance:
-
-1. **Product Strategy:** Smart Watch generated the highest revenue, while Facewash recorded the highest quantity sold. The business can monitor demand for both products and plan suitable promotional strategies.
-
-2. **Sales Channel Strategy:** Mobile App generated the highest revenue among sales channels. The business can focus on improving the mobile shopping experience and running targeted campaigns.
-
-3. **Regional Strategy:** Ahmedabad recorded the highest revenue of ₹715,915.55. The business can study customer demand in this city and explore similar opportunities in other regions.
-
-4. **Customer Retention:** The New Customer Segment contributed ₹3,205,930.75 in revenue. The business should focus on converting new customers into repeat customers through loyalty programs and personalized offers.
-
-5. **Payment Strategy:** UPI accounted for approximately ₹1.55 million in payment value. The business should continue supporting convenient digital payment options.
-
-6. **Order Management:** The business should analyze cancelled and returned orders to identify possible reasons and reduce order losses.
+1. **Investigate the 2026 decline:** Compare the same months across years by category, city, and channel to find what drove the fall.
+2. **Reduce cancellations and returns:** These make up 12.68% of orders. Compare their rates by product, channel, and payment method to find causes.
+3. **Plan by product role:** Keep high-revenue products such as Smart Watch in stock, and test bundles around high-volume products such as Face Wash.
+4. **Protect the Mobile App channel:** Track its conversion and order value, and test targeted campaigns.
+5. **Study repeat purchases:** Check order frequency in each customer segment before designing loyalty offers.
+6. **Keep digital payments smooth:** Monitor UPI, the most used method by order value.
 
 ## 🧮 DAX Measures and Calculated Column
 
-The following DAX calculations were created in Power BI to measure sales performance, customer activity, product performance, and order trends.
-
-### 1. Total Revenue
+### Total Revenue
 
 ```dax
 Total Revenue =
 SUMX(
-    order_items,
-    order_items[quantity] *
-    order_items[unit_price] *
-    (1 - order_items[discount_pct])
+    Order_Items,
+    Order_Items[quantity] *
+    Order_Items[unit_price] *
+    (1 - Order_Items[discount_pct])
 )
 ```
 
-Calculates total revenue after applying product discounts.
+Gross revenue after discounts.
 
-### 2. Total Orders
+### Delivered Revenue
+
+```dax
+Delivered Revenue =
+CALCULATE(
+    [Total Revenue],
+    Orders[order_status] = "Delivered"
+)
+```
+
+Revenue from delivered orders only.
+
+### Return Rate
+
+```dax
+Return Rate =
+DIVIDE(
+    CALCULATE(
+        DISTINCTCOUNT(Orders[order_id]),
+        Orders[order_status] = "Returned"
+    ),
+    [Total Orders],
+    0
+)
+```
+
+### Cancellation Rate
+
+```dax
+Cancellation Rate =
+DIVIDE(
+    [Canceled Orders],
+    [Total Orders],
+    0
+)
+```
+
+### Total Orders
 
 ```dax
 Total Orders =
 DISTINCTCOUNT(Orders[order_id])
 ```
 
-Counts the number of unique orders.
-
-### 3. Total Customers
+### Total Customers
 
 ```dax
 Total Customers =
 DISTINCTCOUNT(Customers[customer_id])
 ```
 
-Counts the number of unique customers.
+Counts customers in the Customers table.
 
-### 4. Units Sold
+### Units Sold
 
 ```dax
 Units Sold =
-SUM(order_items[quantity])
-```
-
-Calculates the total number of units sold.
-
-### 5. Total Quantity
-
-```dax
-Total Quantity =
 SUM(Order_Items[quantity])
 ```
 
-Calculates the total quantity of products ordered. This measure uses the same calculation as Units Sold.
+Total units ordered. The model also has a `Total Quantity` measure with the same calculation.
 
-### 6. Products Sold
+### Products Sold
 
 ```dax
 Products Sold =
 DISTINCTCOUNT(Order_Items[product_id])
 ```
 
-Counts the unique products appearing in order items.
-
-### 7. Average Order Value (AOV)
+### Average Order Value
 
 ```dax
 Average Order Value =
-DIVIDE(
-    [Total Revenue],
-    [Total Orders],
-    0
-)
+DIVIDE([Total Revenue], [Total Orders], 0)
 ```
 
-Calculates the average revenue generated per order.
-
-### 8. Best Selling Product
+### Best Selling Product
 
 ```dax
 Best Selling Product =
@@ -279,7 +305,7 @@ RETURN
     )
 ```
 
-Identifies the product with the highest number of units sold.
+Returns the product with the most units ordered.
 
 ### Calculated Column: YearMonthSort
 
@@ -289,7 +315,7 @@ YEAR(DateTable[Date]) * 100 +
 MONTH(DateTable[Date])
 ```
 
-Creates a numeric Year-Month sorting value to maintain the correct chronological order in monthly visuals.
+Keeps months in chronological order in visuals.
 
 ## 📁 Project Structure
 
@@ -298,45 +324,28 @@ E-Commerce-Sales-Analysis/
 │
 ├── EXCEL/
 │   └── Book1.xlsx
-│
 ├── POWERBI/
 │   └── project1.pbix
-│
 ├── PYTHON/
 │   └── main.py
-│
 ├── SQL/
 │   └── Ecommerce_Analysis.sql
-│
 ├── 05_Dashboard_Screenshots/
-│   ├── DASHBOARD_screenshot1.png
-│   ├── DASHBOARD_screenshot2.png
-│   ├── DASHBOARD_screenshot3.png
-│   └── DASHBOARD_screenshot4.png
-│
+│   ├── DASHBOARD_Screenshot 1.png
+│   ├── DASHBOARD_Screenshot 2.png
+│   ├── DASHBOARD_Screenshot 3.png
+│   └── DASHBOARD_Screenshot 4.png
 └── README.md
 ```
 
 ## 🔍 Skills Demonstrated
 
-- Data Cleaning and Data Preparation
-- Exploratory Data Analysis (EDA)
-- SQL Querying and Aggregation
-- Python-based Data Analysis
-- Data Visualization
-- DAX Measures and KPI Development
-- Business Intelligence
-- Customer and Product Performance Analysis
-- Business Insight Generation
-- Data-Driven Decision Making
-
-## 📌 Conclusion
-
-This project demonstrates an end-to-end approach to e-commerce data analysis, from data preparation to interactive dashboard development.
-
-By analyzing different aspects of business performance, the project identifies revenue drivers, top-performing products, customer segments, geographical opportunities, and payment trends.
-
-The insights can help businesses make informed decisions regarding sales strategies, product performance, and customer engagement.
+- Data cleaning and quality checks
+- Exploratory data analysis
+- SQL joins, aggregations, and window functions
+- Python analysis with pandas and NumPy
+- Data modelling and DAX
+- Dashboard design and business reporting
 
 ## 👨‍💻 Author
 
@@ -345,4 +354,3 @@ The insights can help businesses make informed decisions regarding sales strateg
 B.Tech – Information Technology (Data Science)
 
 Interested in Data Analytics, Business Intelligence, and Data-Driven Decision Making.
-

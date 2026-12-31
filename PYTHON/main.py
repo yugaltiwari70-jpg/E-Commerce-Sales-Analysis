@@ -1,7 +1,8 @@
+"""E-Commerce Sales Analysis: data quality checks, revenue, profit and discounts."""
 import pandas as pd
 import numpy as np
 
-file = "ecommerce _data_analysis/Book1.xlsx"
+file = "ecommerce_data_analysis/Book1.xlsx"
 
 df = pd.read_excel(file)
 
