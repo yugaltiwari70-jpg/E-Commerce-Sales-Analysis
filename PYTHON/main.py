@@ -1,23 +1,53 @@
-"""E-Commerce Sales Analysis: data quality checks, revenue, profit and discounts."""
+
+"""E-Commerce Sales Analysis: Data Quality Checks and EDA."""
+
 import pandas as pd
 import numpy as np
+import os
 
-file = "ecommerce_data_analysis/Book1.xlsx"
+# 1. Excel file path
+file = "EXCEL/Book1.xlsx"
 
-df = pd.read_excel(file)
+# 2. Check file location
+print("File Exists:", os.path.exists(file))
 
+# 3. Check available sheets
+excel = pd.ExcelFile(file)
+print("Available Sheets:", excel.sheet_names)
+
+# 4. Load order_items sheet
+df = pd.read_excel(file, sheet_name="order_items")
+
+# 5. Explore dataset
+print("\nFirst 5 Rows:")
 print(df.head())
 
-df = pd.read_excel(file,sheet_name="order_items")
-
-print(df.head())
+print("\nColumn Names:")
 print(df.columns)
+
+print("\nDataset Shape:")
 print(df.shape)
-print(df.info())
+
+print("\nDataset Information:")
+df.info()
+
+print("\nMissing Values:")
 print(df.isnull().sum())
-print("duplicate rows:",df.duplicated().sum())
+
+print("\nDuplicate Rows:")
+print(df.duplicated().sum())
+
+print("\nStatistical Summary:")
 print(df.describe())
+
+print("\nUnique Values:")
 print(df.nunique())
+
+print("\nData Types:")
+print(df.dtypes)
+
+
+
 print(df.dtypes)
 print("quantity values:")
 print(sorted(df["quantity"].unique()))
